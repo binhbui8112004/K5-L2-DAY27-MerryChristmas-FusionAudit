@@ -20,7 +20,7 @@ python scripts/p3_nhat_ky.py bao-cao --data data
 | implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | track 4 ↔ 6 đổi ID từ frame 12 (audit dòng 1–2) |
 | no_support | 04 | 1 | 0 | | | chưa kiểm | track 90, frame 4–11, < 10 điểm |
 
-*Số cờ ở trên lấy từ lượt chạy thử với ngưỡng mẫu (`templates/thresholds.yaml`). Nếu P1 chốt ngưỡng khác thì cập nhật lại theo `flags_0N.csv` chính thức.*
+*Số cờ khớp `flags_01..04.csv` chạy với ngưỡng nhóm đã chốt (`ket-qua/thresholds.yaml`, commit dfc33ed).*
 
 ## Sequence sạch
 
@@ -28,7 +28,7 @@ python scripts/p3_nhat_ky.py bao-cao --data data
 
 ## Phân biệt đồng bộ và calibration
 
-Phân loại xe đỗ / xe chạy theo tốc độ trung vị của track. Phân bố tốc độ tách hẳn hai nhóm: xe đỗ 0.36–0.75 m/s, xe chạy 6.77–13.36 m/s, nên ngưỡng `moving_speed_ms = 1.0` không ảnh hưởng kết quả.
+Phân loại xe đỗ / xe chạy theo tốc độ trung vị của track. Phân bố tốc độ tách hẳn hai nhóm: xe đỗ 0.36–0.75 m/s, xe chạy 6.77–13.36 m/s, nên ngưỡng `moving_speed_ms = 3.0` của nhóm (hay 1.0 của mẫu) không ảnh hưởng kết quả.
 
 **Calibration: `sequence_01`, `cam03`, từ frame 8.** Xe đỗ track 2/4/5/6 lệch 16.2 / 18.9 / 29.9 / 17.7 px. Xe chạy track 7/8/9/10 lệch 21.7 / 15.7 / 20.6 / 16.7 px. Trung vị cả nhóm: xe đỗ **18.7 px**, xe chạy **20.5 px**, chênh +1.8 px, tức hai nhóm lệch như nhau. Theo thời gian, độ lệch trung vị mỗi frame ở frame 0–7 là 1.2–3.0 px, đến **frame 8 nhảy lên 20.3 px** rồi giữ ở 17.9–20.3 px tới frame 19. Đó là một bước nhảy rồi giữ nguyên. ≈ 19 px ứng với ≈ 1.1° (fx = 1000), vượt tiêu chí lô 0,5° (≈ 9 px). `cam01` (2.4/2.0 px) và `cam05` (2.4/2.2 px) cùng sequence vẫn khớp, nên lỗi chỉ ở cam03. → Mã gốc **`SNS`**.
 
@@ -50,7 +50,27 @@ Nhánh C: recall = … / … (mẫu số = số lỗi nhóm đã xác nhận; đ
 
 Quỹ mở ảnh: **5/30** lượt; theo sequence: sequence_03 5/10; track nhiều nhất 1/3 lượt.
 
-_Chưa có flags_0N.csv._
+### Precision theo luật (đúng/đã xem)
+
+| Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| calib_step | sequence_01 | 1 | 0 | 0 | 0 | chưa xem | |
+| moving_only | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | |
+| size_plausible | sequence_04 | 1 | 0 | 0 | 0 | chưa xem | |
+| size_drift | sequence_01 | 1 | 0 | 0 | 0 | chưa xem | |
+| yaw_flip | sequence_03 | 1 | 1 | 1 | 0 | 1/1 | |
+| implied_speed | sequence_03 | 2 | 2 | 2 | 0 | 2/2 | |
+| no_support | sequence_04 | 1 | 0 | 0 | 0 | chưa xem | |
+| **Tổng theo luật** | | | | | | | |
+| calib_step | tất cả | 1 | 0 | 0 | 0 | chưa xem | cần xem ≥ 1 |
+| moving_only | tất cả | 1 | 1 | 1 | 0 | 1/1 |  |
+| size_plausible | tất cả | 1 | 0 | 0 | 0 | chưa xem | cần xem ≥ 1 |
+| size_drift | tất cả | 1 | 0 | 0 | 0 | chưa xem | cần xem ≥ 1 |
+| yaw_flip | tất cả | 1 | 1 | 1 | 0 | 1/1 |  |
+| implied_speed | tất cả | 2 | 2 | 2 | 0 | 2/2 |  |
+| no_support | tất cả | 1 | 0 | 0 | 0 | chưa xem | cần xem ≥ 1 |
+
+Sequence không có cờ nào: sequence_02 (xem mục sequence sạch bên dưới).
 
 ### Độ lệch trung vị xe đỗ / xe chạy theo camera (px, fx = 1000 → 0,5° ≈ 9 px)
 
@@ -58,6 +78,7 @@ _Chưa có flags_0N.csv._
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | sequence_01 | cam01 | tất cả | 2.4 (120) | 2.0 (69) | -0.4 |  |
 | sequence_01 | cam03 | tất cả | 15.8 (80) | 13.3 (69) | -2.6 | đỗ & chạy cùng lệch → calib (SNS) |
+| sequence_01 | cam03 | calib_step 8–19 | 18.7 (48) | 20.5 (37) | +1.8 | đỗ & chạy cùng lệch → calib (SNS) |
 | sequence_01 | cam05 | tất cả | 2.4 (100) | 2.2 (60) | -0.3 |  |
 | sequence_02 | cam01 | tất cả | 1.7 (100) | 2.3 (70) | +0.6 |  |
 | sequence_02 | cam03 | tất cả | 1.6 (60) | 3.1 (71) | +1.5 |  |
@@ -65,6 +86,7 @@ _Chưa có flags_0N.csv._
 | sequence_03 | cam01 | tất cả | 2.2 (120) | 1.7 (69) | -0.5 |  |
 | sequence_03 | cam03 | tất cả | 2.1 (80) | 2.2 (69) | +0.2 |  |
 | sequence_03 | cam05 | tất cả | 2.1 (100) | 9.6 (61) | +7.5 | đỗ khớp, chạy lệch → đồng bộ (SNS/PRC) |
+| sequence_03 | cam05 | moving_only 0–9 | 1.9 (50) | 12.5 (35) | +10.6 | đỗ khớp, chạy lệch → đồng bộ (SNS/PRC) |
 | sequence_04 | cam01 | tất cả | 2.6 (120) | 2.1 (76) | -0.5 |  |
 | sequence_04 | cam03 | tất cả | 1.8 (60) | 2.9 (76) | +1.1 |  |
 | sequence_04 | cam05 | tất cả | 3.1 (80) | 2.3 (63) | -0.8 |  |
