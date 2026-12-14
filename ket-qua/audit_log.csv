@@ -1,1 +1,6 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,12,4,,P3,implied_speed 84 m/s frame 11-12,"dung: frame 11->12 box ID 4 va ID 6 doi cho cho nhau (ID swap, LBL)"
+sequence_03,12,6,,P3,implied_speed 84 m/s frame 11-12,"dung: doi ID voi track 4 tu frame 12 (ID swap, LBL)"
+sequence_03,6,2,,P3,yaw_flip frame 6-9,"dung: huong box quay nguoc 180 do tu frame 6 (yaw flip, LBL)"
+sequence_03,3,3,cam05,P3,moving_only cam05 frame 0-9 (xe do doi chung),xe do khop anh tren cam05
+sequence_03,3,8,cam05,P3,moving_only cam05 frame 0-9 (xe chay),dung: xe chay lech khoi anh trong khi xe do khop -> lech dong bo (SNS/PRC)

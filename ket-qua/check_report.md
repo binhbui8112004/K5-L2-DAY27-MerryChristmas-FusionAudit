@@ -8,17 +8,17 @@ python scripts/p3_nhat_ky.py bao-cao --data data
 
 ## Precision theo luật (đúng/đã xem)
 
-*Điền sau khi xác nhận trên CVAT. Bảng đầy đủ theo từng sequence nằm ở phần tự sinh cuối tệp.*
+*Cập nhật theo `audit_log.csv`. Luật chưa xem ghi "chưa kiểm" (đang chờ lượt xem seq01 của P1, seq04 của P4).*
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
-| calib_step | 01 | 1 | | | | | cam03 frame 8–19, 1.10° |
-| moving_only | 03 | 1 | | | | | cam05 frame 0–9, chạy − đỗ 9.7 px |
-| size_plausible | 04 | 1 | | | | | track 5, l = 9.50 m |
-| size_drift | 01 | 1 | | | | | track 3, l 4.35 → 5.44 m từ frame 10 |
-| yaw_flip | 03 | 1 | | | | | track 2, frame 6–9 |
-| implied_speed | 03 | 2 | | | | | track 4 và 6, frame 11–12, 84 m/s |
-| no_support | 04 | 1 | | | | | track 90, frame 4–11, < 10 điểm |
+| calib_step | 01 | 1 | 0 | | | chưa kiểm | cam03 frame 8–19, 1.10° |
+| moving_only | 03 | 1 | 1 | 1 | 0 | 1/1 | cam05 frame 3: xe đỗ track 3 khớp, xe chạy track 8 lệch (audit dòng 4–5) |
+| size_plausible | 04 | 1 | 0 | | | chưa kiểm | track 5, l = 9.50 m |
+| size_drift | 01 | 1 | 0 | | | chưa kiểm | track 3, l 4.35 → 5.44 m từ frame 10 |
+| yaw_flip | 03 | 1 | 1 | 1 | 0 | 1/1 | track 2: hướng quay ngược từ frame 6 (audit dòng 3) |
+| implied_speed | 03 | 2 | 2 | 2 | 0 | 2/2 | track 4 ↔ 6 đổi ID từ frame 12 (audit dòng 1–2) |
+| no_support | 04 | 1 | 0 | | | chưa kiểm | track 90, frame 4–11, < 10 điểm |
 
 *Số cờ ở trên lấy từ lượt chạy thử với ngưỡng mẫu (`templates/thresholds.yaml`). Nếu P1 chốt ngưỡng khác thì cập nhật lại theo `flags_0N.csv` chính thức.*
 
@@ -43,3 +43,30 @@ Phân loại xe đỗ / xe chạy theo tốc độ trung vị của track. Phân
 - `no_support` seq04 track 90: chỉ có 8 frame, < 10 điểm LiDAR ở frame 4–11, và không có giá trị residual nào (không ghép được với detection 2D nào trong cổng 120 px). Nghi box ma → `LBL`/`MDL`.
 
 Nhánh C: recall = … / … (mẫu số = số lỗi nhóm đã xác nhận; đây là ước lượng).
+
+<!-- P3-AUTO:BEGIN -->
+
+## Tự sinh bởi `scripts/p3_nhat_ky.py bao-cao` (chạy lại sẽ ghi đè phần này)
+
+Quỹ mở ảnh: **5/30** lượt; theo sequence: sequence_03 5/10; track nhiều nhất 1/3 lượt.
+
+_Chưa có flags_0N.csv._
+
+### Độ lệch trung vị xe đỗ / xe chạy theo camera (px, fx = 1000 → 0,5° ≈ 9 px)
+
+| Sequence | Camera | Khoảng frame | Xe đỗ px (n) | Xe chạy px (n) | Chênh (chạy − đỗ) | Gợi ý |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| sequence_01 | cam01 | tất cả | 2.4 (120) | 2.0 (69) | -0.4 |  |
+| sequence_01 | cam03 | tất cả | 15.8 (80) | 13.3 (69) | -2.6 | đỗ & chạy cùng lệch → calib (SNS) |
+| sequence_01 | cam05 | tất cả | 2.4 (100) | 2.2 (60) | -0.3 |  |
+| sequence_02 | cam01 | tất cả | 1.7 (100) | 2.3 (70) | +0.6 |  |
+| sequence_02 | cam03 | tất cả | 1.6 (60) | 3.1 (71) | +1.5 |  |
+| sequence_02 | cam05 | tất cả | 2.1 (80) | 2.5 (60) | +0.4 |  |
+| sequence_03 | cam01 | tất cả | 2.2 (120) | 1.7 (69) | -0.5 |  |
+| sequence_03 | cam03 | tất cả | 2.1 (80) | 2.2 (69) | +0.2 |  |
+| sequence_03 | cam05 | tất cả | 2.1 (100) | 9.6 (61) | +7.5 | đỗ khớp, chạy lệch → đồng bộ (SNS/PRC) |
+| sequence_04 | cam01 | tất cả | 2.6 (120) | 2.1 (76) | -0.5 |  |
+| sequence_04 | cam03 | tất cả | 1.8 (60) | 2.9 (76) | +1.1 |  |
+| sequence_04 | cam05 | tất cả | 3.1 (80) | 2.3 (63) | -0.8 |  |
+
+<!-- P3-AUTO:END -->
