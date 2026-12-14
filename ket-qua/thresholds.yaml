@@ -1,12 +1,12 @@
 # Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
 calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do:
-moving_px: 6.0          # lý do:
-moving_speed_ms: 1.0    # lý do:
-size_cv: 0.05           # lý do:
-yaw_jump_deg: 120       # lý do:
-v_max_car_ms: 50        # lý do:
-no_support_frames: 3    # lý do:
+calib_min_frames: 3     # lý do: 12 cam×seq, mọi frame sạch có độ lệch trung vị ≤ 0.38° (max seq03 cam05), chưa frame nào vượt 0.5° dù chỉ 1 frame; seq01 cam03 vượt liên tục 12 frame (8–19, 1.03–1.16°) nên 3 frame đủ chống nhiễu mà không bỏ sót
+moving_px: 6.0          # lý do: chênh px xe chạy − xe đỗ theo frame ở 11 cam×seq còn lại cao nhất 4.5 px (seq02 cam03 f1); seq03 cam05 frame 0–9 chênh 6.3–13.8 px; 6.0 cách đuôi sạch 1.5 px
+moving_speed_ms: 3.0    # lý do: tốc độ trung vị xe đỗ 0.36–0.75 m/s, xe chạy 6.77–13.36 m/s (40 track); 3.0 nằm giữa khoảng trống, dư hơn 1.0 vốn chỉ cách xe đỗ 0.25 m/s
+size_cv: 0.05           # lý do: 39/40 track size_cv ≤ 0.021, riêng seq01 track 3 = 0.111 (đổi kích thước 25%); luật cắt ở 2×0.05 = 10% nên bắt track 3 mà không bắt dao động 4% của seq03 track 4/6
+yaw_jump_deg: 120       # lý do: max_yaw_jump_deg 0° ở 39/40 track, riêng seq03 track 2 = 180° (lật đầu); 120 bắt chắc lật 180 mà xe rẽ thật giữa 2 frame không thể tới
+v_max_car_ms: 50        # lý do: bước nhảy lớn nhất của track thật 14.1 m/s (seq01 track 10); seq03 track 4 và 6 nhảy 84.4–84.5 m/s (nghi ID swap); 50 m/s = 180 km/h tách rõ hai nhóm
+no_support_frames: 3    # lý do: mọi track thật có ≥ 336 điểm LiDAR trong box ở mọi frame; seq04 track 90 có 0 điểm suốt 8 frame (4–11); 3 frame tránh cờ do che khuất ngắn
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
