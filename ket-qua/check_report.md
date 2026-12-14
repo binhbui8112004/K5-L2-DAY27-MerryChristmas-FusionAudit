@@ -24,7 +24,7 @@ python scripts/p3_nhat_ky.py bao-cao --data data
 
 ## Sequence sạch
 
-`sequence_02`: **0 cờ** trên cả 6 luật. Bảng `track_health_02.csv`: 10/10 track có `size_cv = 0`, `max_yaw_jump_deg = 0`, `median_residual_px` 1.4–4.6 px (dưới 9 px, mức ứng với 0,5°). Trên từng camera, độ lệch trung vị của xe đỗ và xe chạy chênh nhau ≤ 1.5 px (cam01 1.7/2.3, cam03 1.6/3.1, cam05 2.1/2.5). Vì vậy 0 cờ phản ánh dữ liệu sạch thật, không phải do ngưỡng quá lỏng: ở cùng ngưỡng đó, ba sequence còn lại đều bắt được lỗi. Ngưỡng điều chỉnh vì sequence này: *(P1 ghi nếu có)*.
+`sequence_02`: **0 cờ** trên cả 6 luật. Bảng `track_health_02.csv`: 10/10 track có `size_cv = 0`, `max_yaw_jump_deg = 0`, `median_residual_px` 1.4–4.6 px (dưới 9 px, mức ứng với 0,5°). Trên từng camera, độ lệch trung vị của xe đỗ và xe chạy chênh nhau ≤ 1.5 px (cam01 1.7/2.3, cam03 1.6/3.1, cam05 2.1/2.5). Vì vậy 0 cờ phản ánh dữ liệu sạch thật, không phải do ngưỡng quá lỏng: ở cùng ngưỡng đó, ba sequence còn lại đều bắt được lỗi. P1 rà soát phân bố số liệu của sequence_02 và không đề xuất chỉnh ngưỡng sau khi khóa: cả 10/10 track có `size_cv = 0`, `max_yaw_jump_deg = 0`, residual 1.4–4.6 px; chênh trung vị xe chạy − xe đỗ ở ba camera chỉ 0.4–1.5 px. Các ngưỡng đã khóa vì vậy vẫn tách được các đuôi lỗi ở sequence_01/03/04 mà không gắn cờ sequence sạch.
 
 ## Phân biệt đồng bộ và calibration
 

@@ -13,7 +13,7 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Bùi Quốc Bình | 2A202603260 | (tự điền) | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố); máy CVAT `sequence_01` |
+|   1 | Bùi Quốc Bình | 2A202603260 | binhbui8112004@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố); máy CVAT `sequence_01` |
 |   2 | Phạm Võ Quang Hưng | 2A202603259 | (tự điền) | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp), Git/tag `lock-d27`, hold-out; máy CVAT `sequence_02` |
 |   3 | Nguyễn Thị Ngọc | 2A202603236 | (tự điền) | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt, `check_report.md`); máy CVAT `sequence_03` |
 |   4 | Nguyễn Công Bảo Long | 2A202603297 | (tự điền) | P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số); máy CVAT `sequence_04` |
