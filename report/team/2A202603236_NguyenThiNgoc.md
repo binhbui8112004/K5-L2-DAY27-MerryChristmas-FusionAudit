@@ -12,7 +12,7 @@
 - Là người duy nhất ghi `ket-qua/audit_log.csv` để quỹ 30 lượt không bị đếm trùng (≤ 3 lượt/track, ≤ 10 lượt/sequence, chừa 5 lượt cho `sequence_05`).
 - Viết `scripts/p3_nhat_ky.py`: `quy` (xem quỹ còn lại), `ghi` (ghi một lượt, từ chối nếu thiếu `track_id`/`reason`/`finding`, vượt quỹ, hoặc ảnh đã mở rồi), `goi-y` (mỗi luật chọn ≥ 3 cờ, rải qua nhiều track), `bao-cao` (sinh bảng precision "đúng/đã xem" và bảng px xe đỗ / xe chạy theo camera vào `check_report.md`).
 - Ngưỡng đã đề xuất và con số làm căn cứ: (điền tại lớp, từ `track_health_0N.csv`)
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): (điền tại lớp, trích một dòng của `audit_log.csv`)
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): seq03 / frame 11→12 / track 4 và 6 / khung 3D. Cờ `implied_speed` 84 m/s là **đúng**: hai box đổi ID cho nhau từ frame 12 (ID swap, `LBL`), trong khi cả hai xe thực tế đều đang đỗ (0.55 và 0.45 m/s). Ngoài ra đã xem `yaw_flip` track 2 (đúng) và `moving_only` cam05 (xe đỗ track 3 khớp, xe chạy track 8 lệch → đúng). Audit dòng 1–5.
 - Một lần đổi ý khi thấy số liệu mới: (điền tại lớp)
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: so độ lệch trung vị của xe đỗ với xe chạy trên cùng camera, cùng khoảng frame. Calibration: xe đỗ cũng lệch (≈ 9 px với 0,5°, fx = 1000 px), xe chạy lệch xấp xỉ như xe đỗ, xuất hiện như một bước nhảy từ một frame rồi giữ nguyên. Đồng bộ: xe đỗ khớp, xe chạy lệch và độ lệch tăng theo tốc độ. Số liệu nhóm: seq01 cam03 từ frame 8, xe đỗ 18.7 px và xe chạy 20.5 px, độ lệch trung vị mỗi frame nhảy từ ≤ 3.0 lên 20.3 px → calibration. seq03 cam05 frame 0–9, xe đỗ 1.9 px và xe chạy 12.5 px → đồng bộ.
 
