@@ -4,19 +4,19 @@
 
 - Họ tên: Phan Đình Giáp
 - MSSV: 2A202603252
-- Email: ...
+- Email: giappdhe140952@gmail.com
 - Bí danh & vai trò trong nhóm: P5 · Điều phối, Slide & Báo cáo nhóm (giữ TEAM.md, present.pdf, group_report.md; nạp CVAT sequence_05)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
-- Ngưỡng đã đề xuất và con số làm căn cứ: ...
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): ...
-- Một lần đổi ý khi thấy số liệu mới: ...
-- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: ...
+- Ngưỡng đã đề xuất và con số làm căn cứ: Không đề xuất ngưỡng (P1 Bình chốt `thresholds.yaml`). Phần của P5 là đưa 7 ngưỡng đã khóa cùng căn cứ lên slide 1 và mục 2.1 của `group_report.md`, ví dụ `moving_px` = 6.0 vì chênh xe chạy − xe đỗ ở các cam×seq sạch tối đa 4.5 px, còn seq03 cam05 là 6.3–13.8 px.
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): Chưa tự mở lượt nào. Cả 5/30 lượt trong `audit_log.csv` đều do P3 ghi (seq03). 3 cờ seq05 trên máy CVAT của P5 (cam01 frame 12–19 `calib_step` 0.75°; track 3/8 frame 14–15 `implied_speed` 95/91 m/s) hiện vẫn **chưa kiểm**, nên để Hold.
+- Một lần đổi ý khi thấy số liệu mới: Bản slide đầu tiên dựng trước hold-out ghi seq05 "chưa có". Khi có `flags_holdout.csv` (3 cờ) và `decision.md`, mình dựng lại slide 4–5 và sửa mục 3–4 của báo cáo nhóm: seq05 không phải "sạch" mà là Hold cam01 từ frame 12 và Hold track 3 & 8, còn cam03/cam05 là Release.
+- Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So độ lệch trung vị (px) của xe đỗ với xe chạy trên cùng camera. Calibration thì cả hai cùng lệch (seq01 cam03: 18.7 px / 20.5 px, chênh +1.8). Đồng bộ thì xe đỗ vẫn khớp, chỉ xe chạy lệch (seq03 cam05: 1.9 px / 12.5 px, chênh +10.6).
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): `ket-qua/present.pdf` (5 slide), `report/team/group_report.md`, giữ giờ 2 mốc phút 80/135; các dòng reviewer `P5` trong `audit_log.csv`: ...
+- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): `ket-qua/present.pdf` (5 slide), `report/team/group_report.md`, giữ giờ 2 mốc phút 80/135; các dòng reviewer `P5` trong `audit_log.csv`: không có (P5 chưa mở lượt CVAT nào)
 
 ## 4. Exit ticket (3 câu)
 
