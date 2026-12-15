@@ -16,7 +16,7 @@
 |   1 | Bùi Quốc Bình | 2A202603260 | binhbui8112004@gmail.com | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố); máy CVAT `sequence_01` |
 |   2 | Phạm Võ Quang Hưng | 2A202603259 | (tự điền) | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp), Git/tag `lock-d27`, hold-out; máy CVAT `sequence_02` |
 |   3 | Nguyễn Thị Ngọc | 2A202603236 | (tự điền) | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt, `check_report.md`); máy CVAT `sequence_03` |
-|   4 | Nguyễn Công Bảo Long | 2A202603297 | (tự điền) | P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số); máy CVAT `sequence_04` |
+|   4 | Nguyễn Công Bảo Long | 2A202603297 | blong8444@gmail.com| P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số); máy CVAT `sequence_04` |
 |   5 | Phan Đình Giáp | 2A202603252 | (tự điền) | P5 | Điều phối (giữ giờ, 5 slide `present.pdf`, `group_report.md`); máy CVAT `sequence_05` |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
