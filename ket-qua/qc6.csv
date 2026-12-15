@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,0,0,,Release,Camera sach (xe do 2.4 px / xe chay 2.0 px); luu y track 3 (size_drift) xu ly rieng o muc track
+sequence_01,cam03,8,khong,0,0,SNS,Hold,So lieu lech calib 1.10 deg (~19 px; xe do 18.7 px / xe chay 20.5 px) tu frame 8-19 nhung chua mo anh CVAT; mo >=1 luot cam03 frame >=8 de xac nhan Rework SNS (hieu chuan lai cam03 tu frame 8)
+sequence_01,cam05,,khong,0,0,,Release,Camera sach (xe do 2.4 px / xe chay 2.2 px); luu y track 3 (size_drift) xu ly rieng o muc track
+sequence_02,cam01,,khong,0,0,,Release,0 co; xe do 1.7 px / xe chay 2.3 px (chenh +0.6 px)
+sequence_02,cam03,,khong,0,0,,Release,0 co; xe do 1.6 px / xe chay 3.1 px (chenh +1.5 px)
+sequence_02,cam05,,khong,0,0,,Release,0 co; xe do 2.1 px / xe chay 2.5 px (chenh +0.4 px)
+sequence_03,cam01,,khong,0,0,,Release,Camera sach (xe do 2.2 px / xe chay 1.7 px); loi nhan track 2 (yaw_flip) va track 4/6 (ID swap) da xac nhan 3/3 va xu ly Rework LBL o muc track
+sequence_03,cam03,,khong,0,0,,Release,Camera sach (xe do 2.1 px / xe chay 2.2 px); loi nhan track 2 va track 4/6 xu ly Rework LBL o muc track
+sequence_03,cam05,,co,1,0,SNS,Rework,Dong bo lai timestamp cam05 frame 0-9 (xe do 1.9 px khop / xe chay 12.5 px lech; da xac nhan 1/1 tren CVAT audit dong 4-5) den khi chenh chay-do < 6 px
+sequence_04,cam01,,khong,0,0,,Release,Camera sach (xe do 2.6 px / xe chay 2.1 px); track 5 (size_plausible) va track 90 (no_support) xu ly Hold o muc track
+sequence_04,cam03,,khong,0,0,,Release,Camera sach (xe do 1.8 px / xe chay 2.9 px); track 5 va track 90 xu ly Hold o muc track
+sequence_04,cam05,,khong,0,0,,Release,Camera sach (xe do 3.1 px / xe chay 2.3 px); track 5 va track 90 xu ly Hold o muc track
+sequence_05,cam01,12,khong,0,0,SNS,Hold,flags_holdout.csv bao calib_step 0.75 deg (> 0.5 deg) tu frame 12-19 nhung chua mo anh CVAT; mo >=1 luot cam01 frame >=12 xac nhan truoc khi Rework SNS (hieu chuan lai cam01 tu frame 12)
+sequence_05,cam03,,khong,0,0,,Release,Khong co co camera tren cam03; luu y 2 co implied_speed track 3 (95 m/s) va track 8 (91 m/s) frame 14-15 xu ly Hold o muc track
+sequence_05,cam05,,khong,0,0,,Release,Khong co co camera tren cam05; luu y 2 co implied_speed track 3 va track 8 frame 14-15 xu ly Hold o muc track
